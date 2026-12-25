@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="not-found"><div className="container"><p className="eyebrow"><span />404 · Không tìm thấy</p><h1>Trang này không<br /><em>có trong bản vẽ.</em></h1><p>Đường dẫn có thể đã thay đổi hoặc chưa được tạo.</p><Link className="button button-orange" href="/">Về trang chủ <span aria-hidden="true">→</span></Link></div></main>; }

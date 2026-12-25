@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/breadcrumb";
+import { CtaQuote } from "@/components/cta-quote";
+import { ServiceJsonLd, BreadcrumbJsonLd } from "@/components/structured-data";
+import { getService, services } from "@/content/services";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+export function generateStaticParams() { return services.map((service) => ({ slug: service.slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const service = getService(slug); return service ? pageMetadata(service.title, service.description, `/dich-vu/${service.slug}`) : {}; }
+
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const service = getService(slug); if (!service) notFound(); return <><main><section className="detail-hero"><div className="container"><Breadcrumb items={[{ label: "Dịch vụ", href: "/nang-luc" }, { label: service.title }]} /><p className="eyebrow"><span />Dịch vụ gia công</p><h1>{service.title}</h1><p className="hero-subtitle">{service.description}</p></div></section><section className="service-detail-section"><div className="container detail-grid"><div><p className="eyebrow"><span />01 · Phạm vi</p><h2>{service.shortTitle}</h2><p className="body-copy">{service.detail}</p><Link className="button button-orange" href="/lien-he">Gửi bản vẽ hỏi khả năng <span aria-hidden="true">→</span></Link></div><div className="service-detail-panel"><div><b>Vật liệu tham khảo</b><div className="detail-tags">{service.materials.map((material) => <span key={material}>{material}</span>)}</div></div><div><b>Ứng dụng thường gặp</b><ul>{service.applications.map((application) => <li key={application}>{application}</li>)}</ul></div></div></div></section><section className="service-related"><div className="container"><p className="eyebrow"><span />02 · Liên quan</p><h2>Năng lực đi cùng<br /><em>mỗi chi tiết.</em></h2><div className="related-links"><Link href="/nang-luc">Xem máy móc và phạm vi <span>→</span></Link><Link href="/chat-luong">Xem quy trình chất lượng <span>→</span></Link><Link href="/du-an">Xem dự án mẫu <span>→</span></Link></div></div></section><CtaQuote /></main><ServiceJsonLd name={service.title} description={service.description} url={absoluteUrl(`/dich-vu/${service.slug}`)} /><BreadcrumbJsonLd items={[{ name: "Trang chủ", url: absoluteUrl("/") }, { name: "Dịch vụ", url: absoluteUrl("/nang-luc") }, { name: service.title, url: absoluteUrl(`/dich-vu/${service.slug}`) }]} /></>; }

@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "6481:3000"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://web:3000
+    depends_on:
+      - web
