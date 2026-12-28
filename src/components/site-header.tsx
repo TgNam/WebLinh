@@ -11,7 +11,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" onClick={() => setOpen(false)} aria-label={`${company.name}, trang chủ`}>
-          <span className="brand-mark">K</span><span>{company.name}</span><i aria-hidden="true">/</i>
+          <span className="brand-mark">P</span><span>{company.name}</span><i aria-hidden="true">/ CNC VINA</i>
         </Link>
         <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Điều hướng chính">
           {navigation.map((item) => <Link href={item.href} key={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}

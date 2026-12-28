@@ -17,13 +17,13 @@ type Stage = {
 };
 
 const stages: Stage[] = [
-  { id: "billet", index: "01", title: "Phôi nhôm", description: "Khối nhôm 6061 được kiểm tra kích thước trước khi đưa lên máy.", output: "Phôi thô / 2.8 kg", machine: "Chuẩn bị" },
-  { id: "setup", index: "02", title: "Gá đặt", description: "Ê-tô giữ phôi, điểm chuẩn được xác lập để mọi kích thước có cùng gốc đo.", output: "Mặt chuẩn A", machine: "VMC 850" },
-  { id: "rough", index: "03", title: "Phay thô", description: "Dao lấy phần vật liệu lớn theo biên dạng ngoài của vỏ máy.", output: "Lấy vật liệu / 42%", machine: "VMC 850" },
-  { id: "finish", index: "04", title: "Phay tinh", description: "Các mặt lắp ghép và hốc chức năng được hoàn thiện theo bản vẽ.", output: "Dung sai / ±0.03 mm", machine: "VMC 850" },
-  { id: "drill", index: "05", title: "Khoan & taro", description: "Hệ lỗ lắp ráp được tạo theo tọa độ và chiều sâu đã thống nhất.", output: "12 lỗ / 4 ren", machine: "VMC 850" },
-  { id: "inspect", index: "06", title: "Đo kiểm", description: "Đầu đo đối chiếu kích thước quan trọng trước khi chi tiết rời xưởng.", output: "8 điểm kiểm", machine: "QC / CMM" },
-  { id: "complete", index: "07", title: "Sẵn sàng lắp", description: "Chi tiết hoàn thiện, sạch ba via và có kết luận kiểm tra để bàn giao.", output: "Pass / KC-2401", machine: "Bàn giao" },
+  { id: "billet", index: "01", title: "Phôi theo bản vẽ", description: "Vật liệu được xác nhận theo bản vẽ trước khi đưa lên máy.", output: "Phôi / xác nhận", machine: "Chuẩn bị" },
+  { id: "setup", index: "02", title: "Gá đặt", description: "Điểm chuẩn được xác lập để mọi kích thước có cùng gốc đo.", output: "Mặt chuẩn A", machine: "Phay CNC 3 trục" },
+  { id: "rough", index: "03", title: "Phay thô", description: "Dao lấy phần vật liệu lớn theo biên dạng đã thống nhất.", output: "Lấy vật liệu", machine: "Phay CNC" },
+  { id: "finish", index: "04", title: "Phay tinh", description: "Mặt lắp ghép và hốc chức năng được hoàn thiện theo bản vẽ.", output: "Dung sai / ±0.01 mm", machine: "Phay CNC" },
+  { id: "drill", index: "05", title: "Gia công chi tiết", description: "Các vị trí lỗ, ren hoặc công đoạn đặc thù được hoàn thiện theo yêu cầu.", output: "Theo bản vẽ", machine: "Phay / EDM" },
+  { id: "inspect", index: "06", title: "Đo kiểm", description: "Kích thước quan trọng được đối chiếu trước khi chi tiết rời xưởng.", output: "Báo cáo theo yêu cầu", machine: "QC / CMM / VMM" },
+  { id: "complete", index: "07", title: "Sẵn sàng bàn giao", description: "Chi tiết hoàn thiện, sạch ba via và có kết luận kiểm tra để bàn giao.", output: "Pass / PROTECH", machine: "Bàn giao" },
 ];
 
 const stageNumber = (id: StageId) => stages.findIndex((stage) => stage.id === id);

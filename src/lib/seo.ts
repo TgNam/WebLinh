@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://kimcnc.example.com";
+const siteUrl = "https://protechcncvina.vn";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   return {

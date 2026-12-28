@@ -1,25 +1,25 @@
 export const machines = [
-  { type: "Máy phay CNC", model: "VMC 850", quantity: "01", travel: "X 800 × Y 500 × Z 500 mm" },
-  { type: "Máy phay CNC", model: "VMC 650", quantity: "01", travel: "X 600 × Y 400 × Z 450 mm" },
-  { type: "Máy tiện CNC", model: "T-20", quantity: "01", travel: "Ø 300 × 500 mm" },
-  { type: "Máy đo đa năng", model: "CMM đối tác", quantity: "Theo lịch", travel: "Báo cáo theo yêu cầu" },
+  { type: "Máy phay CNC 3 trục", model: "Hệ thống PROTECH", quantity: "20 máy", travel: "Xác nhận theo từng máy và bản vẽ" },
+  { type: "Cắt dây", model: "Molypden", quantity: "Theo yêu cầu", travel: "Phối hợp theo hình học chi tiết" },
+  { type: "Xung điện", model: "EDM", quantity: "Theo yêu cầu", travel: "Phối hợp theo công đoạn" },
+  { type: "Mài tự động", model: "Hệ thống mài", quantity: "Theo yêu cầu", travel: "Hoàn thiện theo dung sai" },
 ];
 
-export const materials = ["Nhôm 6061", "Nhôm 7075", "Thép C45", "Inox 304", "Đồng", "POM-C", "PEEK", "Vật liệu khác"];
+export const materials = ["Thép đến 65 HRC", "Nhôm", "Inox", "Đồng", "Nhựa kỹ thuật", "Vật liệu theo yêu cầu"];
 
 export const processSteps = [
-  { number: "01", title: "Đọc bản vẽ", description: "Xác nhận hình học, vật liệu, dung sai và các kích thước quan trọng." },
-  { number: "02", title: "Phản hồi kỹ thuật", description: "Nêu điểm cần làm rõ và đề xuất hướng gá, dao hoặc quy trình phù hợp." },
+  { number: "01", title: "Tiếp nhận bản vẽ", description: "Xác nhận hình học, vật liệu, dung sai, số lượng và thời gian cần hàng." },
+  { number: "02", title: "Phản hồi kỹ thuật", description: "Kỹ sư trao đổi trực tiếp, nêu điểm cần làm rõ và khả năng gia công." },
   { number: "03", title: "Báo giá", description: "Gửi phạm vi công việc, thời gian dự kiến và điều kiện bàn giao rõ ràng." },
   { number: "04", title: "Lập trình & gá đặt", description: "Chuẩn bị chương trình, phôi và điểm chuẩn theo bản vẽ đã thống nhất." },
-  { number: "05", title: "Gia công", description: "Theo dõi công đoạn và kiểm tra tại các điểm kiểm soát cần thiết." },
-  { number: "06", title: "Đo kiểm", description: "Đối chiếu kích thước quan trọng trước khi đóng gói và bàn giao." },
-  { number: "07", title: "Bàn giao", description: "Gửi sản phẩm cùng thông tin lô hàng và ghi chú kiểm tra liên quan." },
+  { number: "05", title: "Gia công", description: "Theo dõi công đoạn phay, cắt dây, EDM hoặc mài theo yêu cầu." },
+  { number: "06", title: "Đo kiểm", description: "Đối chiếu kích thước quan trọng bằng thiết bị đo phù hợp trước khi bàn giao." },
+  { number: "07", title: "Bàn giao", description: "Giao hàng theo thỏa thuận và ghi nhận kết quả kiểm tra liên quan." },
 ];
 
 export const qualityChecks = [
   "Đối chiếu bản vẽ và revision trước khi sản xuất",
-  "Xác định kích thước quan trọng cần kiểm tra",
-  "Kiểm tra ngoại quan, ba via và bề mặt",
-  "Lưu thông tin lô và kết quả đo liên quan",
+  "Kiểm tra bằng Nikon NEXIV VMR-6555 khi cần đo quang học CNC 2D/3D",
+  "Kiểm tra bằng Mitutoyo Beyond-Crysta C7106 khi cần đo CMM 3D",
+  "Kiểm tra ngoại quan, ba via, bề mặt và kích thước quan trọng",
 ];
